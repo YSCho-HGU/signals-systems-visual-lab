@@ -30,7 +30,17 @@ try{
      assert.ok(snapshot.controls>=1,'No detected experiment controls');
      assert.ok(snapshot.stages.change,'No visible Change stage');
      assert.ok(snapshot.stages.observe||snapshot.stages.explain,'No visible Observe or Explain stage');
-     assert.equal(snapshot.overflowing,false,'Horizontal page overflow');
+     if(snapshot.overflowing){
+       const offenders=await page.evaluate(()=>[...document.body.querySelectorAll('*')].filter(el=>{
+        const r=el.getBoundingClientRect();
+        const st=getComputedStyle(el);
+        return st.position!=='fixed'&&r.width>0&&r.right>innerWidth+5;
+       }).sort((a,b)=>b.getBoundingClientRect().right-a.getBoundingClientRect().right).slice(0,12).map(el=>{
+        const r=el.getBoundingClientRect();
+        return {tag:el.tagName,className:String(el.className?.baseVal||el.className||'').slice(0,110),id:el.id,right:Math.round(r.right),width:Math.round(r.width),scroll:el.scrollWidth,client:el.clientWidth};
+       }));
+       throw new Error('Horizontal page overflow: '+JSON.stringify(offenders));
+     }
      assert.deepEqual(errors,[],'JavaScript runtime errors');
      results.push({name,pass:true,stages:snapshot.stages,controls:snapshot.controls,formulas:snapshot.formulas});
     }catch(e){
