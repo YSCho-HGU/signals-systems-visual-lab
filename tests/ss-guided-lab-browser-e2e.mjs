@@ -45,7 +45,8 @@ try{
         viewportOverflow:document.documentElement.scrollWidth-innerWidth,
         paneOverflow:pane.getBoundingClientRect().right-innerWidth,
         controller:!!window.SSGuidedLab?.create,
-        canvasesWithSize:canvas.every(c=>c.width>0&&c.height>0)
+        canvasesWithSize:canvas.every(c=>c.width>0&&c.height>0),
+        settingText:pane.querySelector('.guide-settings')?.textContent||''
        };
       });
       assert.ok(first.controller,'Shared controller missing');
@@ -68,11 +69,13 @@ try{
       const after=await page.evaluate(()=>({
        progress:document.querySelector('#derivationPanel .progress-badge')?.textContent||'',
        settings:document.querySelectorAll('#derivationPanel .guide-setting').length,
+       settingText:document.querySelector('#derivationPanel .guide-settings')?.textContent||'',
        math:document.querySelectorAll('#derivationPanel .deriv-math').length
       }));
       assert.ok(/Step 2/.test(after.progress),'Next step failed '+after.progress);
       assert.equal(after.settings,first.controlCount);
       assert.equal(after.math,2);
+      assert.notEqual(after.settingText,first.settingText,'Changed control did not refresh the Guided Lab setting readout');
       passed++;
      }
      assert.deepEqual(errors,[],'Page JavaScript errors');
