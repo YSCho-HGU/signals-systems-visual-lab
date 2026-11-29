@@ -22,6 +22,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Cache npm packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-ss-npm-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-ss-npm-
 
       - name: G0 - Validate source, catalog and storage contracts
         run: |
@@ -30,7 +37,7 @@ jobs:
 
       - name: Install browser tooling
         run: |
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --prefer-offline
           npx playwright install --with-deps chromium
 
       - name: G1 - Verify independent Chapter 6 sampling mathematics
