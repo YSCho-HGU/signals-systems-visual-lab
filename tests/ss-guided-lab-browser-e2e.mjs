@@ -54,6 +54,7 @@ try{
       assert.ok(contract.stages.change,'Common Change stage missing');
       assert.ok(contract.stages.observe||contract.stages.explain,'Common Observe/Explain stage missing');
       assert.ok(contract.controls>=1,'Common stage contract has no controls');
+      if(i===0&&width<=390)await page.screenshot({path:output+'/ch'+chapter+'-'+language+'-'+width+'-mobile.png',fullPage:true});
       assert.ok(first.controller,'Shared controller missing');
       assert.ok(first.graphCount>=2&&first.canvasesWithSize,'Charts missing');
       assert.equal(first.settings,first.controlCount,'Current settings do not follow controls');
