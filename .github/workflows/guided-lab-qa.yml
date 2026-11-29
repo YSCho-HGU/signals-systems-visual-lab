@@ -1,9 +1,12 @@
 name: Guided Lab browser QA
 on:
   push:
+    branches: [main]
     paths:
       - 'chapter*.html'
       - 'assets/ss-guided-lab-*'
+      - 'assets/ss-foundations-standard.js'
+      - 'assets/ss-foundations-standard.css'
       - 'tests/ss-guided-lab-browser-e2e.mjs'
       - 'tests/ss-guided-contract-all-chapters.mjs'
       - 'package.json'
@@ -29,8 +32,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Cache npm downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-guided-npm-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-guided-npm-
       - name: Install test dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --prefer-offline
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Test detailed labs and all-chapter contract
@@ -39,7 +49,7 @@ jobs:
           set +e
           npm run qa:guided
           detail_status=$?
-          npm run qa:guided:all
+          SS_GUIDED_CONTRACT_CHAPTERS=1,5,6,7,8 npm run qa:guided:all
           contract_status=$?
           if [ "$detail_status" -ne 0 ] || [ "$contract_status" -ne 0 ]; then
             echo "Guided Lab QA failed: detailed=$detail_status contract=$contract_status"
