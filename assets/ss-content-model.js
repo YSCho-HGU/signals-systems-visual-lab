@@ -52,7 +52,7 @@
  function authoredText(content,m=mode()){
   if(!content||typeof content!=='object'||!Object.hasOwn(content,'en')||!Object.hasOwn(content,'ko'))
    return text(content,m);
-  return m==='en'?String(content.en):m==='ko'?String(content.ko):String(content.en)+'\\n'+String(content.ko);
+  return m==='en'?String(content.en):m==='ko'?String(content.ko):String(content.en)+'\n'+String(content.ko);
  }
  // Translate an explicitly authored English/Korean pair without inspecting the DOM.
  function pair(en,ko,m=mode(),long=false){
