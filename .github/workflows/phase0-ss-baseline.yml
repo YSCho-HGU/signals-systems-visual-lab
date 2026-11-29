@@ -5,13 +5,16 @@ on:
     branches: [main]
     paths:
       - 'index.html'
-      - 'assets/**'
+      - 'assets/ss-learning-path.v1.json'
       - 'course-catalog.json'
       - 'chapter-catalog.json'
       - 'tests/phase0-ss-baseline.mjs'
       - 'tests/phase0-storage-scan.mjs'
       - 'docs/phase0/ss-storage-baseline.json'
       - '.github/workflows/phase0-ss-baseline.yml'
+concurrency:
+  group: phase0-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   baseline:
     runs-on: ubuntu-24.04
