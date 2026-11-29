@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "GitHub Actions / Visual Lab Accessibility and Regression Audit",
-  "generatedAt": "2026-11-29T10:38:09.727Z",
-  "sourceSha": "f3a5ad72dc075ebe732ab04379e05d980103638f",
-  "runId": "46253216289",
-  "runUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/actions/runs/46253216289",
-  "latestCommitUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/commit/f3a5ad72dc075ebe732ab04379e05d980103638f",
+  "generatedAt": "2026-11-29T10:38:21.197Z",
+  "sourceSha": "fa529312f56adca2f096a58897ade25b51a4e1a3",
+  "runId": "46253273552",
+  "runUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/actions/runs/46253273552",
+  "latestCommitUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/commit/fa529312f56adca2f096a58897ade25b51a4e1a3",
   "automatedStatus": "BLOCKED_AUTOMATED",
   "manualStatus": "PENDING",
   "releaseStatus": "BLOCKED_AUTOMATED",
@@ -21,13 +21,13 @@
     {
       "id": "G0",
       "label": "Catalog and source integrity",
-      "status": "FAIL",
+      "status": "NOT_RUN",
       "required": true
     },
     {
       "id": "G1",
       "label": "Sampling and transform mathematics",
-      "status": "FAIL",
+      "status": "NOT_RUN",
       "required": true
     },
     {
