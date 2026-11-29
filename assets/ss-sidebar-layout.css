@@ -144,3 +144,25 @@ html[data-ss-sidebar="collapsed"] body > #ss-sidebar-restore:not([hidden]){
 @media(max-width:900px){:root{--ss-sidebar-open:232px}}
 @media(max-width:780px){:root{--ss-sidebar-open:208px}}
 @media(max-width:560px){:root{--ss-sidebar-open:188px}}
+
+/* Mobile sidebar: preserve graph width; expanded navigation floats above content.
+ * The 52px rail stays in the grid, so 360px screens retain >300px for mathematics.
+ */
+@media(max-width:650px){
+ html .ss-layout-root{
+  grid-template-columns:var(--ss-sidebar-closed) minmax(0,1fr)!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+ }
+ html .ss-layout-root > .ss-layout-main,
+ html .ss-layout-root > :is(main,.main,.ss7-workspace,.ss8-workspace){
+  min-width:0!important;max-width:100%!important;
+ }
+ html[data-ss-sidebar="expanded"] .ss-layout-root > .ss-layout-sidebar{
+  position:fixed!important;top:var(--ss-layout-header,46px)!important;
+  left:0!important;z-index:89!important;
+  width:min(var(--ss-sidebar-open),85vw)!important;
+  max-width:85vw!important;
+  height:calc(100dvh - var(--ss-layout-header,46px))!important;
+  box-shadow:8px 0 20px rgba(0,0,0,.16)!important;
+ }
+}
