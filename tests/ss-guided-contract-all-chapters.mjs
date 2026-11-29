@@ -33,6 +33,8 @@ try{
      assert.ok(snapshot.controls>=1,'No detected experiment controls');
      assert.ok(snapshot.stages.change,'No visible Change stage');
      assert.ok(snapshot.stages.observe||snapshot.stages.explain,'No visible Observe or Explain stage');
+     if(chapter===7&&width<=390&&language==='en')
+       await page.screenshot({path:output+'/chapter7-'+width+'-navigation-evidence.png',fullPage:true});
      assert.equal(snapshot.overflowing,false,'Horizontal page overflow');
      assert.deepEqual(errors,[],'JavaScript runtime errors');
      results.push({name,pass:true,stages:snapshot.stages,controls:snapshot.controls,formulas:snapshot.formulas});
