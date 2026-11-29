@@ -228,9 +228,9 @@
       "id": "8.1-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 56,
-        "visible": 25,
-        "rendered": 25,
+        "converted": 54,
+        "visible": 24,
+        "rendered": 24,
         "failures": [],
         "conversionErrors": []
       }
@@ -261,8 +261,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 29,
-            "rendered": 29,
+            "total": 28,
+            "rendered": 28,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -282,8 +282,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 29,
-        "katexCount": 29,
+        "expected": 28,
+        "katexCount": 28,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -349,9 +349,9 @@
       "id": "8.2-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 105,
-        "visible": 43,
-        "rendered": 43,
+        "converted": 107,
+        "visible": 46,
+        "rendered": 46,
         "failures": [],
         "conversionErrors": []
       }
@@ -382,8 +382,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 51,
-            "rendered": 51,
+            "total": 54,
+            "rendered": 54,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -403,8 +403,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 51,
-        "katexCount": 51,
+        "expected": 54,
+        "katexCount": 54,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -423,8 +423,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 60,
-            "rendered": 60,
+            "total": 61,
+            "rendered": 61,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -459,8 +459,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 60,
-        "katexCount": 60,
+        "expected": 61,
+        "katexCount": 61,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -489,8 +489,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 60,
-            "rendered": 60,
+            "total": 61,
+            "rendered": 61,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -525,8 +525,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 60,
-        "katexCount": 60,
+        "expected": 61,
+        "katexCount": 61,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -545,8 +545,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 60,
-            "rendered": 60,
+            "total": 61,
+            "rendered": 61,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -581,8 +581,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 60,
-        "katexCount": 60,
+        "expected": 61,
+        "katexCount": 61,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -592,9 +592,9 @@
       "id": "8.3-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 161,
-        "visible": 26,
-        "rendered": 26,
+        "converted": 172,
+        "visible": 27,
+        "rendered": 27,
         "failures": [],
         "conversionErrors": []
       }
@@ -612,8 +612,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 30,
-            "rendered": 30,
+            "total": 31,
+            "rendered": 31,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -633,8 +633,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 30,
-        "katexCount": 30,
+        "expected": 31,
+        "katexCount": 31,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -653,8 +653,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 33,
-            "rendered": 33,
+            "total": 34,
+            "rendered": 34,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -689,8 +689,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 33,
-        "katexCount": 33,
+        "expected": 34,
+        "katexCount": 34,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -700,9 +700,9 @@
       "id": "8.4-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 185,
-        "visible": 24,
-        "rendered": 24,
+        "converted": 206,
+        "visible": 32,
+        "rendered": 32,
         "failures": [],
         "conversionErrors": []
       }
@@ -733,8 +733,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 29,
-            "rendered": 29,
+            "total": 37,
+            "rendered": 37,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -754,8 +754,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 29,
-        "katexCount": 29,
+        "expected": 37,
+        "katexCount": 37,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -774,8 +774,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 46,
-            "rendered": 46,
+            "total": 52,
+            "rendered": 52,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -810,8 +810,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 46,
-        "katexCount": 46,
+        "expected": 52,
+        "katexCount": 52,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -838,8 +838,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 46,
-            "rendered": 46,
+            "total": 52,
+            "rendered": 52,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -874,8 +874,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 46,
-        "katexCount": 46,
+        "expected": 52,
+        "katexCount": 52,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -885,9 +885,9 @@
       "id": "8.5-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 224,
-        "visible": 21,
-        "rendered": 21,
+        "converted": 250,
+        "visible": 24,
+        "rendered": 24,
         "failures": [],
         "conversionErrors": []
       }
@@ -918,8 +918,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 25,
-            "rendered": 25,
+            "total": 28,
+            "rendered": 28,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -939,8 +939,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 25,
-        "katexCount": 25,
+        "expected": 28,
+        "katexCount": 28,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -959,8 +959,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 30,
-            "rendered": 30,
+            "total": 35,
+            "rendered": 35,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -995,8 +995,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 30,
-        "katexCount": 30,
+        "expected": 35,
+        "katexCount": 35,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -1006,9 +1006,9 @@
       "id": "8.6-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 267,
-        "visible": 41,
-        "rendered": 41,
+        "converted": 292,
+        "visible": 36,
+        "rendered": 36,
         "failures": [],
         "conversionErrors": []
       }
@@ -1039,8 +1039,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 45,
-            "rendered": 45,
+            "total": 40,
+            "rendered": 40,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -1060,8 +1060,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 45,
-        "katexCount": 45,
+        "expected": 40,
+        "katexCount": 40,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -1080,8 +1080,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 61,
-            "rendered": 61,
+            "total": 54,
+            "rendered": 54,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -1116,8 +1116,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 61,
-        "katexCount": 61,
+        "expected": 54,
+        "katexCount": 54,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -1127,9 +1127,9 @@
       "id": "8.7-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 316,
-        "visible": 36,
-        "rendered": 36,
+        "converted": 334,
+        "visible": 31,
+        "rendered": 31,
         "failures": [],
         "conversionErrors": []
       }
@@ -1160,8 +1160,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 40,
-            "rendered": 40,
+            "total": 35,
+            "rendered": 35,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -1181,8 +1181,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 40,
-        "katexCount": 40,
+        "expected": 35,
+        "katexCount": 35,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -1201,8 +1201,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 45,
-            "rendered": 45,
+            "total": 39,
+            "rendered": 39,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -1237,8 +1237,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 45,
-        "katexCount": 45,
+        "expected": 39,
+        "katexCount": 39,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -1248,9 +1248,9 @@
       "id": "8.8-prose-inline-math",
       "passed": true,
       "detail": {
-        "converted": 342,
-        "visible": 24,
-        "rendered": 24,
+        "converted": 363,
+        "visible": 28,
+        "rendered": 28,
         "failures": [],
         "conversionErrors": []
       }
@@ -1281,8 +1281,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 28,
-            "rendered": 28,
+            "total": 32,
+            "rendered": 32,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -1302,8 +1302,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 28,
-        "katexCount": 28,
+        "expected": 32,
+        "katexCount": 32,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -1322,8 +1322,8 @@
           "expectedSteps": 4,
           "failures": [],
           "math": {
-            "total": 35,
-            "rendered": 35,
+            "total": 38,
+            "rendered": 38,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -1358,8 +1358,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 35,
-        "katexCount": 35,
+        "expected": 38,
+        "katexCount": 38,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -1369,7 +1369,7 @@
       "id": "8.1-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1378,7 +1378,7 @@
       "id": "8.2-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1387,7 +1387,7 @@
       "id": "8.3-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1396,7 +1396,7 @@
       "id": "8.4-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1405,7 +1405,7 @@
       "id": "8.5-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1414,7 +1414,7 @@
       "id": "8.6-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1423,7 +1423,7 @@
       "id": "8.7-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1432,7 +1432,7 @@
       "id": "8.8-neutral-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1441,7 +1441,7 @@
       "id": "8.1-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1450,7 +1450,7 @@
       "id": "8.2-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1459,7 +1459,7 @@
       "id": "8.3-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1468,7 +1468,7 @@
       "id": "8.4-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1477,7 +1477,7 @@
       "id": "8.5-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1486,7 +1486,7 @@
       "id": "8.6-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1495,7 +1495,7 @@
       "id": "8.7-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1504,7 +1504,7 @@
       "id": "8.8-warm-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1513,7 +1513,7 @@
       "id": "8.1-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1522,7 +1522,7 @@
       "id": "8.2-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1531,7 +1531,7 @@
       "id": "8.3-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1540,7 +1540,7 @@
       "id": "8.4-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1549,7 +1549,7 @@
       "id": "8.5-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1558,7 +1558,7 @@
       "id": "8.6-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1567,7 +1567,7 @@
       "id": "8.7-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1576,7 +1576,7 @@
       "id": "8.8-navy-dark-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1585,7 +1585,7 @@
       "id": "8.1-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1594,7 +1594,7 @@
       "id": "8.2-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1603,7 +1603,7 @@
       "id": "8.3-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1612,7 +1612,7 @@
       "id": "8.4-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1621,7 +1621,7 @@
       "id": "8.5-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1630,7 +1630,7 @@
       "id": "8.6-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1639,7 +1639,7 @@
       "id": "8.7-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1648,7 +1648,7 @@
       "id": "8.8-warm-neutral-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1657,7 +1657,7 @@
       "id": "8.1-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "white-clean",
         "failures": []
       }
@@ -1666,7 +1666,7 @@
       "id": "8.2-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "white-clean",
         "failures": []
       }
@@ -1675,7 +1675,7 @@
       "id": "8.3-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "white-clean",
         "failures": []
       }
@@ -1684,7 +1684,7 @@
       "id": "8.4-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "white-clean",
         "failures": []
       }
@@ -1693,7 +1693,7 @@
       "id": "8.5-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "white-clean",
         "failures": []
       }
@@ -1702,7 +1702,7 @@
       "id": "8.6-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "white-clean",
         "failures": []
       }
@@ -1711,7 +1711,7 @@
       "id": "8.7-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "white-clean",
         "failures": []
       }
@@ -1720,7 +1720,7 @@
       "id": "8.8-white-clean-390px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "white-clean",
         "failures": []
       }
@@ -1729,7 +1729,7 @@
       "id": "8.1-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1738,7 +1738,7 @@
       "id": "8.2-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1747,7 +1747,7 @@
       "id": "8.3-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1756,7 +1756,7 @@
       "id": "8.4-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1765,7 +1765,7 @@
       "id": "8.5-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1774,7 +1774,7 @@
       "id": "8.6-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1783,7 +1783,7 @@
       "id": "8.7-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1792,7 +1792,7 @@
       "id": "8.8-neutral-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "neutral-dark",
         "failures": []
       }
@@ -1801,7 +1801,7 @@
       "id": "8.1-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1810,7 +1810,7 @@
       "id": "8.2-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1819,7 +1819,7 @@
       "id": "8.3-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1828,7 +1828,7 @@
       "id": "8.4-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1837,7 +1837,7 @@
       "id": "8.5-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1846,7 +1846,7 @@
       "id": "8.6-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1855,7 +1855,7 @@
       "id": "8.7-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1864,7 +1864,7 @@
       "id": "8.8-warm-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "warm-dark",
         "failures": []
       }
@@ -1873,7 +1873,7 @@
       "id": "8.1-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1882,7 +1882,7 @@
       "id": "8.2-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1891,7 +1891,7 @@
       "id": "8.3-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1900,7 +1900,7 @@
       "id": "8.4-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1909,7 +1909,7 @@
       "id": "8.5-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1918,7 +1918,7 @@
       "id": "8.6-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1927,7 +1927,7 @@
       "id": "8.7-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1936,7 +1936,7 @@
       "id": "8.8-navy-dark-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "navy-dark",
         "failures": []
       }
@@ -1945,7 +1945,7 @@
       "id": "8.1-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1954,7 +1954,7 @@
       "id": "8.2-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1963,7 +1963,7 @@
       "id": "8.3-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1972,7 +1972,7 @@
       "id": "8.4-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1981,7 +1981,7 @@
       "id": "8.5-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1990,7 +1990,7 @@
       "id": "8.6-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -1999,7 +1999,7 @@
       "id": "8.7-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -2008,7 +2008,7 @@
       "id": "8.8-warm-neutral-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "warm-neutral",
         "failures": []
       }
@@ -2017,7 +2017,7 @@
       "id": "8.1-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 25,
+        "total": 24,
         "theme": "white-clean",
         "failures": []
       }
@@ -2026,7 +2026,7 @@
       "id": "8.2-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 43,
+        "total": 46,
         "theme": "white-clean",
         "failures": []
       }
@@ -2035,7 +2035,7 @@
       "id": "8.3-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 26,
+        "total": 27,
         "theme": "white-clean",
         "failures": []
       }
@@ -2044,7 +2044,7 @@
       "id": "8.4-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 32,
         "theme": "white-clean",
         "failures": []
       }
@@ -2053,7 +2053,7 @@
       "id": "8.5-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 21,
+        "total": 24,
         "theme": "white-clean",
         "failures": []
       }
@@ -2062,7 +2062,7 @@
       "id": "8.6-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 41,
+        "total": 36,
         "theme": "white-clean",
         "failures": []
       }
@@ -2071,7 +2071,7 @@
       "id": "8.7-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 36,
+        "total": 31,
         "theme": "white-clean",
         "failures": []
       }
@@ -2080,7 +2080,7 @@
       "id": "8.8-white-clean-1280px-inline-geometry",
       "passed": true,
       "detail": {
-        "total": 24,
+        "total": 28,
         "theme": "white-clean",
         "failures": []
       }
@@ -2098,8 +2098,8 @@
           "expectedSteps": 1,
           "failures": [],
           "math": {
-            "total": 29,
-            "rendered": 29,
+            "total": 37,
+            "rendered": 37,
             "waiting": 0,
             "missing": 0,
             "errors": 0,
@@ -2119,8 +2119,8 @@
             "html": "<span class=\"katex-display\"><span class=\"kate"
           }
         ],
-        "expected": 29,
-        "katexCount": 29,
+        "expected": 37,
+        "katexCount": 37,
         "blanks": 0,
         "errors": 0,
         "untypeset": []
@@ -2133,7 +2133,7 @@
     }
   ],
   "pageErrors": [],
-  "sourceSha": "7e652afa2e96cb76a5eca7b562ce400d5b15009b",
-  "runId": 46258578702,
-  "generatedAt": "2026-11-29T11:43:20.475Z"
+  "sourceSha": "9d2f80d93a25f47a56f2340710a7e5598e8e7f6e",
+  "runId": 46259339263,
+  "generatedAt": "2026-11-29T11:54:21.270Z"
 }
