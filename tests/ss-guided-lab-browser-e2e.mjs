@@ -1,4 +1,5 @@
 /* Chromium Guided Lab regression for Chapters 2, 3 and 4.
+ * CI optimization verification: use the updated scoped workflow from the PR merge ref.
  * Local: npm run qa:guided
  * Deployed: SS_BASE_URL=https://yscho-hgu.github.io/signals-systems-visual-lab/ npm run qa:guided
  */
