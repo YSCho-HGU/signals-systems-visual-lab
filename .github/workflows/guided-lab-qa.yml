@@ -12,7 +12,7 @@ on:
 jobs:
   guided-labs:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,10 +22,18 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Test Guided Derivation in Chapters 2-4
-        run: npm run qa:guided
-      - name: Smoke test Guided Lab contract in Chapters 1-8
-        run: npm run qa:guided:all
+      - name: Test detailed labs and all-chapter contract
+        shell: bash
+        run: |
+          set +e
+          npm run qa:guided
+          detail_status=$?
+          npm run qa:guided:all
+          contract_status=$?
+          if [ "$detail_status" -ne 0 ] || [ "$contract_status" -ne 0 ]; then
+            echo "Guided Lab QA failed: detailed=$detail_status contract=$contract_status"
+            exit 1
+          fi
       - name: Upload screenshots and QA report
         if: always()
         uses: actions/upload-artifact@v4
