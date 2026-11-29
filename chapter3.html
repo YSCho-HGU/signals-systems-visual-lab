@@ -494,14 +494,14 @@ const GUIDES={
    item('Set the fundamental angular frequency / 기본 각주파수','ω<sub>0</sub> = 2π/T = 2π/'+fmt(s.T)+' = '+fmt(w)+' rad/s','주기 T를 조절하면 기본 주파수와 모든 조화 성분의 주파수가 함께 이동합니다.'),
    item('Write the harmonic sum / 조화 성분 합','x(t) = cos(ω<sub>0</sub>t) + '+fmt(s.A)+' cos(2ω<sub>0</sub>t '+(s.phi<0?'−':' + ')+fmt(Math.abs(s.phi))+'°)','첫 번째 항은 ω₀, 두 번째 항은 2ω₀입니다. 위상은 두 번째 성분의 시작 위치를 바꿉니다.'),
    item('Expand using Euler’s formula / 오일러 식','A cos(2ω<sub>0</sub>t+φ) = (A/2)e<sup>jφ</sup>e<sup>j2ω₀t</sup> + (A/2)e<sup>−jφ</sup>e<sup>−j2ω₀t</sup>','하나의 실수 cosine은 +2, −2번 복소 지수 성분으로 나뉘며 복소켤레 관계를 갖습니다.'),
-   item('Read the complex coefficients / 계수 읽기','a<sub>±1</sub> = 1/2, &nbsp; a<sub>2</sub> = '+fmt(s.A/2)+'e<sup>j'+fmt(phi)+'</sup>, &nbsp; |a<sub>±2</sub>| = '+fmt(s.A/2),'진폭 A와 선 스펙트럼 계수 |a₂|를 혼동하지 마세요. 실수 cosine의 진폭은 양·음 주파수 계수 크기의 두 배입니다.')],
+   item('Read the complex coefficients / 계수 읽기','a<sub>±1</sub> = 1/2, &nbsp; a<sub>2</sub> = '+fmt(s.A/2)+'e<sup>j('+fmt(phi)+')</sup>, &nbsp; a<sub>−2</sub> = '+fmt(s.A/2)+'e<sup>−j('+fmt(phi)+')</sup>; &nbsp; |a<sub>±2</sub>| = '+fmt(s.A/2),'진폭 A와 선 스펙트럼 계수 |a₂|를 혼동하지 마세요. 실수 cosine의 진폭은 양·음 주파수 계수 크기의 두 배입니다.')],
   graphs:[plotNote('Time waveform / 시간 파형','The teal line sums the 1st and 2nd harmonics. Changing T changes how many cycles fit in the same fixed ±12 s view; changing phase moves the 2nd harmonic relative to the 1st.','합성 파형은 기본 성분과 2차 성분의 합입니다. 위상을 조절하면 모양이 바뀌지만 조화 주파수 간격은 유지됩니다.'),plotNote('Line spectrum / 선 스펙트럼','Lines appear only at k=±1 and ±2. The line heights stay unchanged when only phase changes.','선의 높이는 복소 계수의 크기입니다. 위상만 바뀌면 선 스펙트럼의 높이는 변하지 않습니다.')],
   check:'A=0으로 설정하면 k=±2의 선과 시간 파형에서 무엇이 사라질까요?'
  }},
  rectfs:s=>{const r=s.tau/s.T,w=TAU/s.T;return{
   steps:[item('Define one centered pulse per period / 한 주기 정의','x(t)=1 (−τ/2 ≤ t ≤ τ/2), &nbsp; T='+fmt(s.T)+', τ='+fmt(s.tau),'진폭이 1이고 폭이 τ인 펄스를 T 간격으로 반복합니다.'),
    item('Apply CTFS analysis / 계수 분석식','a<sub>k</sub> = (1/T) ∫<sub>−τ/2</sub><sup>τ/2</sup> e<sup>−jkω₀t</sup> dt, &nbsp; ω₀='+fmt(w),'한 주기의 적분에서 신호가 0이 아닌 구간만 남겨 계산합니다.'),
-   item('Integrate and simplify / 적분과 정리','a<sub>k</sub> = (τ/T) sinc(kπτ/T), &nbsp; sinc(z)=sin(z)/z','복소 지수 적분의 상·하한을 적용하면 sinc 형태가 나옵니다. 중심 대칭 펄스이므로 계수는 실수이고 짝대칭입니다.'),
+   item('Integrate and simplify / 적분과 정리','a<sub>k</sub> = (τ/T) sinc(kπτ/T), &nbsp; sinc(z)=sin(z)/z (sinc(0)=1)','복소 지수 적분의 상·하한을 적용하면 sinc 형태가 나옵니다. 중심 대칭 펄스이므로 계수는 실수이고 짝대칭입니다.'),
    item('Check DC and zeros / DC 및 영점 확인','a<sub>0</sub> = τ/T = '+fmt(r)+', &nbsp; a<sub>k</sub>=0 if kτ/T is a nonzero integer','DC 계수는 펄스 높이가 아니라 평균값입니다. sinc가 0이 되는 k가 정수일 때 실제 계수 영점이 나타납니다.')],
   graphs:[plotNote('Pulse train / 주기 펄스열','Increasing τ increases the fraction of each period at value 1.','τ가 커질수록 한 주기 동안 신호가 1인 비율인 duty cycle이 증가합니다.'),plotNote('Signed coefficients / 부호 있는 계수','Stems below zero represent negative real coefficients, not negative magnitudes.','0 아래 선은 음의 실수 계수입니다. 이것을 |aₖ|와 혼동하면 위상 정보를 놓치게 됩니다.')],
   check:'T='+fmt(s.T)+', τ='+fmt(s.tau)+'에서 a₀를 예측한 값과 화면의 DC 값을 비교해 보세요.'
@@ -518,12 +518,12 @@ const GUIDES={
  steps:[item('Begin with the centered pulse / 기준 신호','a<sub>k</sub> = (τ/T)sinc(kπτ/T), &nbsp; τ=T/3','중심 직사각형 펄스의 계수는 실수이며 음수가 될 수 있습니다.'),
  item('Delay the signal / 시간 이동','y(t)=x(t−t₀), &nbsp; t₀='+fmt(s.t0)+' s','t₀가 양수이면 오른쪽으로 이동하고, 음수이면 왼쪽으로 이동합니다.'),
  item('Substitute in the integral / 적분 변수 치환','b<sub>k</sub>=(1/T)∫x(t−t₀)e<sup>−jkω₀t</sup>dt = e<sup>−jkω₀t₀</sup>a<sub>k</sub>','u=t−t₀로 치환하면 지수의 이동 인자만 계수 앞에 곱해집니다.'),
- item('Separate magnitude and phase / 크기와 위상','|b<sub>k</sub>|=|a<sub>k</sub>|; &nbsp; Δ∠b<sub>k</sub> = −kω₀t₀ = k('+fmt(slope)+') rad','이동으로 추가되는 위상은 k에 선형이고 계수 크기에는 영향을 주지 않습니다. aₖ 자체가 음수인 구간의 ±π 위상은 별개입니다.')],
+ item('Separate magnitude and phase / 크기와 위상','|b<sub>k</sub>|=|a<sub>k</sub>|; &nbsp; phase factor = e<sup>−jkω₀t₀</sup>, &nbsp; Δφ<sub>k</sub>=−kω₀t₀=k('+fmt(slope)+') rad (a<sub>k</sub> ≠ 0)','계수가 0이 아닌 위치에서 추가 위상은 k에 선형이며 크기는 바뀌지 않습니다. 계수가 0이면 위상은 정의되지 않습니다. 원래 음의 실수 계수의 π 위상은 별도로 고려합니다.')],
  graphs:[plotNote('Shifted waveform / 이동된 파형','Gray is the original pulse; teal shows the translated waveform.','시간축에서 두 펄스열의 위치 차이를 살펴보세요.'),plotNote('Phase contribution / 추가 위상','The phase-line slope is '+fmt(slope)+' rad per harmonic index k.','위상 기울기가 이동량 t₀와 어떤 관계인지 확인하세요.')],
  check:'t₀=0일 때 두 파형 및 추가 위상 그래프는 어떻게 표시되나요?'
  }},
  dtfs:s=>{const N=+s.N,L=Math.min(s.L,N);return{
- steps:[item('Select one complete discrete period / 이산시간 한 주기','x[n]=1 (n=0,…,'+(L-1)+'); &nbsp; 0 otherwise within N='+N,'한 주기에 1이 연속 '+L+'개이고 나머지는 0인 주기 수열입니다.'),
+ steps:[item('Select one complete discrete period / 이산시간 한 주기','x[n]=1 (n=0,…,'+(L-1)+'); &nbsp; 0 otherwise within N='+N,'한 주기에 연속 '+L+'개 샘플이 1이고 나머지는 0입니다. 이 정의를 N 샘플마다 반복합니다.'),
  item('Write DTFS analysis / DTFS 분석식','a<sub>k</sub>=(1/'+N+')Σ<sub>n=0</sub><sup>'+(N-1)+'</sup>x[n]e<sup>−j2πkn/'+N+'</sup>','CTFS에서는 적분이지만 DTFS에서는 N개의 샘플을 더합니다.'),
  item('Use the nonzero indices / 0이 아닌 구간만 합산','a<sub>k</sub>=(1/'+N+')Σ<sub>n=0</sub><sup>'+(L-1)+'</sup>e<sup>−j2πkn/'+N+'</sup>; &nbsp; a<sub>0</sub>='+L+'/'+N+'='+fmt(L/N),'DC 계수는 한 주기 샘플의 평균값입니다. 계산하는 항의 개수가 줄어듭니다.'),
  item('Prove periodicity in k / 조화 인덱스의 주기성','e<sup>−j2π(k+N)n/N</sup>=e<sup>−j2πkn/N</sup> ⇒ a<sub>k+N</sub>=a<sub>k</sub>','n이 정수이므로 exp(−j2πn)=1이며, DTFS 계수에는 서로 다른 N개 값만 존재합니다.')],
