@@ -22,13 +22,14 @@ try{
     try{
      await page.addInitScript(lang=>{try{localStorage.setItem('els-language',lang);localStorage.setItem('els-theme-v2','white-clean')}catch{}},language);
      await page.goto(base+'chapter'+chapter+'.html',{waitUntil:'domcontentloaded',timeout:45000});
-     await page.waitForFunction(()=>window.SSGuidedLabContract?.snapshot?.()!=null,null,{timeout:15000});
-     await page.waitForTimeout(200);
+     await page.waitForFunction(()=>window.SSGuidedLabContract?.snapshot?.().controls>=1,null,{timeout:20000});
+     await page.waitForTimeout(120);
      const snapshot=await page.evaluate(()=>window.SSGuidedLabContract.snapshot());
      assert.equal(snapshot.chapter,chapter,'Wrong chapter contract');
      assert.ok(snapshot.width>0&&snapshot.viewport===width,'Invalid viewport geometry');
      assert.ok(snapshot.controls>=1,'No detected experiment controls');
-     assert.ok(Object.values(snapshot.stages).some(Boolean),'No visible learning stages');
+     assert.ok(snapshot.stages.change,'No visible Change stage');
+     assert.ok(snapshot.stages.observe||snapshot.stages.explain,'No visible Observe or Explain stage');
      assert.equal(snapshot.overflowing,false,'Horizontal page overflow');
      assert.deepEqual(errors,[],'JavaScript runtime errors');
      results.push({name,pass:true,stages:snapshot.stages,controls:snapshot.controls,formulas:snapshot.formulas});
