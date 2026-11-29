@@ -12,10 +12,13 @@ if(server)await new Promise(r=>setTimeout(r,1200));
 const browser=await chromium.launch({headless:true});
 const output='qa-guided-contract';mkdirSync(output,{recursive:true});
 const results=[],failures=[];
+const requested=(process.env.SS_GUIDED_CONTRACT_CHAPTERS||'1,2,3,4,5,6,7,8').split(',').map(Number);
+const chapters=[...new Set(requested)].filter(ch=>Number.isInteger(ch)&&ch>=1&&ch<=8);
+assert.ok(chapters.length>0,'No valid chapters selected');
 try{
  for(const width of [360,390,1440]){
   for(const language of ['en','ko','mixed']){
-   for(let chapter=1;chapter<=8;chapter++){
+   for(const chapter of chapters){
     const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const name='ch'+chapter+'-'+language+'-'+width;
