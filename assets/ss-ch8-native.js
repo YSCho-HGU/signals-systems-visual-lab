@@ -49,7 +49,7 @@ function refresh(){
  if(prompt){
   const p=PREDICT[lab-1],mode=window.ELSLanguage?.get?.()||'mixed';
   const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const prose=(en,ko)=>mode==='en'?'<p lang="en">'+esc(en)+'</p>':mode==='ko'?'<p lang="ko">'+esc(ko)+'</p>':'<p lang="en">'+esc(en)+'</p><p lang="ko" class="ss8-ko-explanation">'+esc(ko)+'</p>';
+  const prose=(en,ko)=>window.SSContentModel.authored(en,ko,mode);
   prompt.innerHTML=p?'<div class="ss8-predict-background"><strong>'+(mode==='en'?'Background':mode==='ko'?'학습 배경':'Background / 학습 배경')+'</strong>'+prose(p.en,p.ko)+(p.math?'<div class="ss8-latex" data-latex="'+esc(p.math)+'"></div>':'')+'</div><div class="ss8-predict-task"><strong>'+(mode==='en'?'Predict':mode==='ko'?'먼저 예측해 보세요':'Predict / 먼저 예측해 보세요')+'</strong>'+prose(p.qen,p.qko)+'</div>':'';
  }
  updateProgress();
