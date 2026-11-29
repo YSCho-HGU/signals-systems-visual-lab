@@ -1,5 +1,8 @@
 # Signals & Systems — Interactive Visual Learning Studio
 
+> **Publishing source of truth (2026-11-29):** This historical repository redirects its public Chapter 1–8 pages to [`engineering-learning-studio/signals-systems/`](https://github.com/YSCho-HGU/engineering-learning-studio/tree/main/signals-systems). Author and publish student-facing changes in that integrated Studio repository; editing this repository alone will not update the live page.
+
+
 Interactive bilingual (English/Korean) Visual Labs for university Signals & Systems, Chapters 1–8.
 
 - 62 interactive experiments, 18 engineering cases, transform relationship explorer
