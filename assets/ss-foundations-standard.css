@@ -177,3 +177,6 @@ html.ss-foundations-standard .ss-found-live-equation[data-ss-math-state="waiting
  }
  html.ss-foundations-standard .ss-found-four-step :is(p,h2,h3,strong,dt,dd){overflow-wrap:anywhere}
 }
+
+/* Explicit authored English-first Predict text retains its paragraph separator in Mixed mode. */
+html.ss-foundations-standard .ss-found-intro{white-space:pre-line;overflow-wrap:anywhere}
