@@ -125,8 +125,9 @@ function refreshPredict(container){
  // The experiment card already displays m.desc. Do not repeat the description
  // or the word Predict in the prediction prompt.
  const language=window.SSContentModel?.mode?.()||'mixed';
- const pair=m.questionKo&&m.question?{en:m.question,ko:m.questionKo}:null;
- const question=chapter===1?m.steps(states[active])[0]:pair?window.SSContentModel.authoredText(pair,language):(m.question||m.questionKo||'');
+ const legacyPair=chapter===1&&typeof m.question==='string'&&m.question.includes(' / ')?m.question.split(' / '):null;
+ const pair=chapter===1&&legacyPair?{en:legacyPair[0],ko:legacyPair.slice(1).join(' / ')}:m.questionKo&&m.question?{en:m.question,ko:m.questionKo}:null;
+ const question=pair?window.SSContentModel.authoredText(pair,language):chapter===1?m.steps(states[active])[0]:(m.question||m.questionKo||'');
  const clean=String(question).replace(/<[^>]+>/g,' ').replace(/^\s*Predict\s*[—:·-]?\s*/i,'').trim();
  p.textContent=pair?clean:(window.SSContentModel?.text(clean)||clean);
 }
