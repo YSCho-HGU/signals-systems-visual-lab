@@ -1,4 +1,5 @@
-/* Chapter 1-8 in-place language/theme switching and structured Ch8 Predict QA. */
+/* Chapter 1-8 in-place language/theme switching and structured Ch8 Predict QA.
+ * PR CI verification retains the complete five-theme and three-language matrix. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
@@ -28,10 +29,13 @@ try{
     hash:location.hash
    }));
    assert.equal(stable.lesson,chapter,'Chapter contract missing or wrong');
+   if(chapter===8)await page.evaluate(()=>window.SSChapter8.openExperiment(2));
+   const themeSurfaces={};
    for(const language of modes){
     await page.evaluate(lang=>window.ELSLanguage.set(lang),language);
     await page.waitForTimeout(150);
     assert.equal(await page.evaluate(()=>window.ELSLanguage.get()),language,'Language preference did not change');
+    if(chapter===8)assert.equal(await page.evaluate(()=>window.SSChapter8.currentExperiment),2,'Language change reset selected Chapter 8 lesson');
     assert.equal(await page.evaluate(()=>window.SSGuidedLabContract?.snapshot()?.chapter),chapter,'Chapter changed with language');
     if(chapter===8){
       for(let lab=1;lab<=8;lab++){
@@ -60,6 +64,7 @@ try{
        theme:window.ELSTheme.get(),
        dataset:document.documentElement.dataset.elsTheme,
        bg:getComputedStyle(document.body).backgroundColor,
+       surface:getComputedStyle(document.documentElement).getPropertyValue('--els-surface').trim(),
        chapter:window.SSGuidedLabContract?.snapshot()?.chapter,
        lab:window.SSChapter8?.currentExperiment||null
       }));
@@ -68,9 +73,12 @@ try{
       assert.equal(values.dataset,theme,'DOM theme did not switch');
       assert.equal(values.chapter,chapter,'Theme change changed chapter');
       if(chapter===8)assert.equal(values.lab,2,'Theme change reset active Chapter 8 lab');
+      if(language==='en')themeSurfaces[theme]=values.surface;
       checks.push({chapter,language,theme,kind:'theme'});
     }
    }
+   assert.ok(themeSurfaces['white-clean']&&themeSurfaces['neutral-dark'],'Theme surface tokens absent');
+   assert.notEqual(themeSurfaces['white-clean'],themeSurfaces['neutral-dark'],'Light/dark theme surface did not visibly change');
    assert.deepEqual(errors,[],'Page errors');
   }catch(e){
    failures.push({chapter,message:e.message});
