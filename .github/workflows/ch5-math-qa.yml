@@ -39,7 +39,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - name: Cache npm packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-ss-npm-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-ss-npm-
+      - run: npm install --no-audit --no-fund --prefer-offline
       - name: Verify algebraic notation and mathematical identities
         run: node tests/ch5-math-contract.mjs
       - run: npx playwright install --with-deps chromium
