@@ -13,6 +13,20 @@ on:
       - 'tests/ch5-viewport-e2e.mjs'
       - '.github/workflows/ch5-math-qa.yml'
 
+  pull_request:
+    paths:
+      - 'chapter5.html'
+      - 'assets/ss-ch5-*.js'
+      - 'assets/ss-ch5-*.css'
+      - 'tests/ch5-prose-math-qa.mjs'
+      - 'tests/ch5-math-contract.mjs'
+      - 'tests/ch5-viewport-e2e.mjs'
+      - '.github/workflows/ch5-math-qa.yml'
+
+concurrency:
+  group: ch5-math-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
