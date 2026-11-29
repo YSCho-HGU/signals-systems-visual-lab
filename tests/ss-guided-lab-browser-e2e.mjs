@@ -1,4 +1,4 @@
-/* Chromium Guided Lab regression for Chapters 2 and 3.
+/* Chromium Guided Lab regression for Chapters 2, 3 and 4.
  * Local: npm run qa:guided
  * Deployed: SS_BASE_URL=https://yscho-hgu.github.io/signals-systems-visual-lab/ npm run qa:guided
  */
@@ -14,11 +14,11 @@ if(server)await new Promise(r=>setTimeout(r,1500));
 const browser=await chromium.launch({headless:true});
 const output='qa-guided-lab';mkdirSync(output,{recursive:true});
 let passed=0;const failures=[];
-const modules={2:9,3:7};
+const modules={2:9,3:7,4:8};
 try{
  for(const width of [360,390,1440]){
   for(const language of ['en','ko','mixed']){
-   for(const chapter of [2,3]){
+   for(const chapter of [2,3,4]){
     const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(lang=>{localStorage.setItem('els-language',lang);localStorage.setItem('els-theme-v2','white-clean');localStorage.setItem('ss-sidebar-collapsed-v1','0')},language);
