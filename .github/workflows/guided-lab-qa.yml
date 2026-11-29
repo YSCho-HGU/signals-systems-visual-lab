@@ -2,10 +2,10 @@ name: Guided Lab browser QA
 on:
   push:
     paths:
-      - 'chapter2.html'
-      - 'chapter3.html'
+      - 'chapter*.html'
       - 'assets/ss-guided-lab-*'
       - 'tests/ss-guided-lab-browser-e2e.mjs'
+      - 'tests/ss-guided-contract-all-chapters.mjs'
       - 'package.json'
       - '.github/workflows/guided-lab-qa.yml'
   workflow_dispatch:
@@ -22,12 +22,16 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Test all Chapter 2 and 3 Guided Labs
+      - name: Test Guided Derivation in Chapters 2-4
         run: npm run qa:guided
+      - name: Smoke test Guided Lab contract in Chapters 1-8
+        run: npm run qa:guided:all
       - name: Upload screenshots and QA report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: guided-lab-browser-qa
-          path: qa-guided-lab/
+          path: |
+            qa-guided-lab/
+            qa-guided-contract/
           if-no-files-found: ignore
