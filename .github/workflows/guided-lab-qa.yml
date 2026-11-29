@@ -99,9 +99,9 @@ jobs:
               return;
             }
             const detailed=paths.some(file=>
-              /^chapter[234]\\.html$/.test(file)||
-              /^assets\\/ss-guided-lab-/.test(file)||
-              /^assets\\/ss-foundations-/.test(file)||
+              /^chapter[234]\.html$/.test(file)||
+              /^assets\/ss-guided-lab-/.test(file)||
+              /^assets\/ss-foundations-/.test(file)||
               file==='tests/ss-guided-lab-browser-e2e.mjs'||
               file==='package.json'||
               file==='.github/workflows/guided-lab-qa.yml'
