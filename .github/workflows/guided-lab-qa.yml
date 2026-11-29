@@ -17,6 +17,9 @@ on:
       - 'package.json'
       - '.github/workflows/guided-lab-qa.yml'
   workflow_dispatch:
+concurrency:
+  group: guided-lab-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   guided-labs:
     runs-on: ubuntu-latest
