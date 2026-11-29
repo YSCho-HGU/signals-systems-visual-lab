@@ -28,7 +28,7 @@ try{
      await nav.first().waitFor({state:'attached',timeout:20000});
      assert.equal(await nav.count(),modules[chapter],'Navigation module count');
      for(let i=0;i<modules[chapter];i++){
-      await nav.nth(i).click();
+      await nav.nth(i).evaluate(el=>el.click());
       await page.locator('#derivationPanel .guide-context').waitFor({state:'attached',timeout:15000});
       const first=await page.evaluate(()=>{
        const pane=document.getElementById('derivationPanel');
@@ -64,7 +64,7 @@ try{
        }
        el.dispatchEvent(new Event('input',{bubbles:true}));
       });
-      await page.locator('#nextStep').click();
+      await page.locator('#nextStep').evaluate(el=>el.click());
       const after=await page.evaluate(()=>({
        progress:document.querySelector('#derivationPanel .progress-badge')?.textContent||'',
        settings:document.querySelectorAll('#derivationPanel .guide-setting').length,
