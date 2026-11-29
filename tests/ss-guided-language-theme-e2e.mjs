@@ -36,6 +36,10 @@ try{
     await page.waitForTimeout(150);
     assert.equal(await page.evaluate(()=>window.ELSLanguage.get()),language,'Language preference did not change');
     if(chapter===8)assert.equal(await page.evaluate(()=>window.SSChapter8.currentExperiment),2,'Language change reset selected Chapter 8 lesson');
+    if(chapter===8){
+      const stage=await page.locator('.ss8-stage-predict .ss8-stage-head > span:last-child').innerText();
+      assert.ok(language==='en'?stage.startsWith('Predict'):language==='ko'?stage.startsWith('예측'):stage.startsWith('Predict / 예측'),'Predict heading is not localized');
+    }
     assert.equal(await page.evaluate(()=>window.SSGuidedLabContract?.snapshot()?.chapter),chapter,'Chapter changed with language');
     if(chapter===8){
       for(let lab=1;lab<=8;lab++){
