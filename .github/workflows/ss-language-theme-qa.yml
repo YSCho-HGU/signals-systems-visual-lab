@@ -1,0 +1,55 @@
+name: Signals and Systems language and theme QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'chapter*.html'
+      - 'assets/ss-ch8-native.js'
+      - 'assets/ss-ch8-native.css'
+      - 'assets/els-language.js'
+      - 'assets/els-theme-v2.js'
+      - 'assets/ss-content-model.js'
+      - 'assets/ss-common-header.js'
+      - 'assets/ss-advanced-live-bridge.js'
+      - 'tests/ss-guided-language-theme-e2e.mjs'
+      - 'package.json'
+      - '.github/workflows/ss-language-theme-qa.yml'
+  pull_request:
+    paths:
+      - 'chapter*.html'
+      - 'assets/ss-ch8-native.js'
+      - 'assets/ss-ch8-native.css'
+      - 'assets/els-language.js'
+      - 'assets/els-theme-v2.js'
+      - 'assets/ss-content-model.js'
+      - 'tests/ss-guided-language-theme-e2e.mjs'
+      - '.github/workflows/ss-language-theme-qa.yml'
+  workflow_dispatch:
+concurrency:
+  group: ss-language-theme-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  language-theme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install npm dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test Chapter 1-8 languages and themes
+        run: npm run qa:guided:i18n-theme
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss-language-theme-qa
+          path: qa-guided-language-theme/
+          if-no-files-found: ignore
+          retention-days: 14
