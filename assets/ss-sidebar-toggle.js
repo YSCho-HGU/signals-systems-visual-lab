@@ -93,7 +93,9 @@ document.addEventListener('click',event=>{
  sync();
  redraw();
 });
-root.dataset.ssSidebar=saved()?'collapsed':'expanded';
+// Compact screens start with a readable lab workspace; the user can still open
+// the navigation as a temporary overlay without shrinking charts or equations.
+root.dataset.ssSidebar=window.matchMedia('(max-width:650px)').matches?'collapsed':(saved()?'collapsed':'expanded');
 function init(){
  makeRestoreControl();
  setup();
