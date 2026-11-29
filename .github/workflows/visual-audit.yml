@@ -2,20 +2,9 @@ name: Visual Lab Accessibility and Regression Audit
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - 'chapter6.html'
-      - 'chapter7.html'
-      - 'chapter8.html'
-      - 'chapter5.html'
-      - 'assets/**'
-      - 'tests/**'
-      - 'docs/qa/**'
-      - 'tests/qa-dashboard-data.mjs'
-      - 'package.json'
-      - '.github/workflows/visual-audit.yml'
+  schedule:
+    # Daily comprehensive audit at 03:00 Korea Standard Time (18:00 UTC).
+    - cron: '0 18 * * *'
 
 concurrency:
   group: ss-qa-main
