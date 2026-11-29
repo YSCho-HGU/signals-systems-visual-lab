@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "GitHub Actions / Visual Lab Accessibility and Regression Audit",
-  "generatedAt": "2026-11-29T10:38:53.753Z",
-  "sourceSha": "5b331b99f8b7ff4af0570a7daa25a53402f83acf",
-  "runId": "46253311299",
-  "runUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/actions/runs/46253311299",
-  "latestCommitUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/commit/5b331b99f8b7ff4af0570a7daa25a53402f83acf",
+  "generatedAt": "2026-11-29T10:44:26.331Z",
+  "sourceSha": "cad098de2c5f41ed5bdcfdd17fdbbb58e2d80e1c",
+  "runId": "46253343846",
+  "runUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/actions/runs/46253343846",
+  "latestCommitUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/commit/cad098de2c5f41ed5bdcfdd17fdbbb58e2d80e1c",
   "automatedStatus": "BLOCKED_AUTOMATED",
   "manualStatus": "PENDING",
   "releaseStatus": "BLOCKED_AUTOMATED",
@@ -27,25 +27,25 @@
     {
       "id": "G1",
       "label": "Sampling and transform mathematics",
-      "status": "NOT_RUN",
+      "status": "FAIL",
       "required": true
     },
     {
       "id": "G2",
       "label": "Native Chapter 6 browser journey",
-      "status": "NOT_RUN",
+      "status": "FAIL",
       "required": true
     },
     {
       "id": "G2b",
       "label": "Native Chapter 5 and 6 five-palette Chromium/Edge regression",
-      "status": "NOT_RUN",
+      "status": "FAIL",
       "required": true
     },
     {
       "id": "G3",
       "label": "Theme and language persistence",
-      "status": "NOT_RUN",
+      "status": "FAIL",
       "required": true
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "CH8_MATH",
       "label": "Chapter 8 key, guided, Predict and Observe math typesetting",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "required": true
     }
   ],
