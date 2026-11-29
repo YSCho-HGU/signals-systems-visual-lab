@@ -39,6 +39,21 @@
   if(m==='en')return english;
   return korean.test(source)&&english!==source?english+'\n'+source:source;
  }
+ // The preferred contract for new educational explanations: full authored paragraphs,
+ // never sentence fragments inferred from existing mixed-language strings.
+ function authored(en,ko,m=mode(),tag='p'){
+  const validTag=['p','div','span','small'].includes(tag)?tag:'p';
+  const encode=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const enText=String(en??''),koText=String(ko??'');
+  const english='<'+validTag+' lang="en" data-ss-authored="en">'+encode(enText)+'</'+validTag+'>';
+  const koreanText='<'+validTag+' lang="ko" data-ss-authored="ko">'+encode(koText)+'</'+validTag+'>';
+  return m==='en'?english:m==='ko'?koreanText:english+koreanText;
+ }
+ function authoredText(content,m=mode()){
+  if(!content||typeof content!=='object'||!Object.hasOwn(content,'en')||!Object.hasOwn(content,'ko'))
+   return text(content,m);
+  return m==='en'?String(content.en):m==='ko'?String(content.ko):String(content.en)+'\\n'+String(content.ko);
+ }
  // Translate an explicitly authored English/Korean pair without inspecting the DOM.
  function pair(en,ko,m=mode(),long=false){
   const english=String(en??''),koreanText=String(ko??'');
@@ -98,5 +113,5 @@
   }
   return out;
  }
- window.SSContentModel=Object.freeze({text,html,model,graph,pair,mode,translations,version:'20261122-data-v5'});
+ window.SSContentModel=Object.freeze({text,html,model,graph,pair,authored,authoredText,mode,translations,version:'20261129-authored-v1'});
 })(window);
