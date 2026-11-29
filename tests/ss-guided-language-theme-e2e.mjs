@@ -1,4 +1,4 @@
-/* Chapter 1-8 in-place language/theme switching and structured Ch8 Predict QA.
+/* Chapter 1-8 in-place language/theme switching and all-card authored language QA.
  * PR CI verification retains the complete five-theme and three-language matrix. */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
