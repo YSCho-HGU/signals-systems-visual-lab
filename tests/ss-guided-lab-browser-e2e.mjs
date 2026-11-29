@@ -49,6 +49,7 @@ try{
         settingText:pane.querySelector('.guide-settings')?.textContent||''
        };
       });
+      if(i===0&&width<=390)await page.screenshot({path:output+'/ch'+chapter+'-'+language+'-'+width+'-baseline.png',fullPage:true});
       assert.ok(first.controller,'Shared controller missing');
       assert.ok(first.graphCount>=2&&first.canvasesWithSize,'Charts missing');
       assert.equal(first.settings,first.controlCount,'Current settings do not follow controls');
