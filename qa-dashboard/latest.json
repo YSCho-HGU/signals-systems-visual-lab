@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "GitHub Actions / Visual Lab Accessibility and Regression Audit",
-  "generatedAt": "2026-11-29T10:38:21.197Z",
-  "sourceSha": "fa529312f56adca2f096a58897ade25b51a4e1a3",
-  "runId": "46253273552",
-  "runUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/actions/runs/46253273552",
-  "latestCommitUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/commit/fa529312f56adca2f096a58897ade25b51a4e1a3",
+  "generatedAt": "2026-11-29T10:38:53.753Z",
+  "sourceSha": "5b331b99f8b7ff4af0570a7daa25a53402f83acf",
+  "runId": "46253311299",
+  "runUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/actions/runs/46253311299",
+  "latestCommitUrl": "https://github.com/YSCho-HGU/signals-systems-visual-lab/commit/5b331b99f8b7ff4af0570a7daa25a53402f83acf",
   "automatedStatus": "BLOCKED_AUTOMATED",
   "manualStatus": "PENDING",
   "releaseStatus": "BLOCKED_AUTOMATED",
@@ -21,7 +21,7 @@
     {
       "id": "G0",
       "label": "Catalog and source integrity",
-      "status": "NOT_RUN",
+      "status": "FAIL",
       "required": true
     },
     {
