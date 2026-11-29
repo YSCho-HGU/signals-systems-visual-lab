@@ -1,0 +1,33 @@
+name: Guided Lab browser QA
+on:
+  push:
+    paths:
+      - 'chapter2.html'
+      - 'chapter3.html'
+      - 'assets/ss-guided-lab-*'
+      - 'tests/ss-guided-lab-browser-e2e.mjs'
+      - 'package.json'
+      - '.github/workflows/guided-lab-qa.yml'
+  workflow_dispatch:
+jobs:
+  guided-labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test all Chapter 2 and 3 Guided Labs
+        run: npm run qa:guided
+      - name: Upload screenshots and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guided-lab-browser-qa
+          path: qa-guided-lab/
+          if-no-files-found: ignore
