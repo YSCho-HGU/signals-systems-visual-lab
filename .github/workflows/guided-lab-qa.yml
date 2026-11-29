@@ -7,6 +7,14 @@ on:
       - 'assets/ss-guided-lab-*'
       - 'assets/ss-foundations-standard.js'
       - 'assets/ss-foundations-standard.css'
+      - 'assets/ss-common-header.js'
+      - 'assets/els-language.js'
+      - 'assets/els-theme-v2.js'
+      - 'assets/ss-content-model.js'
+      - 'assets/ss-learning-bridges.js'
+      - 'assets/ss-graph-math.js'
+      - 'assets/ss-advanced-live-equations.js'
+      - 'assets/ss-advanced-live-bridge.js'
       - 'tests/ss-guided-lab-browser-e2e.mjs'
       - 'tests/ss-guided-contract-all-chapters.mjs'
       - 'package.json'
@@ -15,6 +23,16 @@ on:
     paths:
       - 'chapter*.html'
       - 'assets/ss-guided-lab-*'
+      - 'assets/ss-foundations-standard.js'
+      - 'assets/ss-foundations-standard.css'
+      - 'assets/ss-common-header.js'
+      - 'assets/els-language.js'
+      - 'assets/els-theme-v2.js'
+      - 'assets/ss-content-model.js'
+      - 'assets/ss-learning-bridges.js'
+      - 'assets/ss-graph-math.js'
+      - 'assets/ss-advanced-live-equations.js'
+      - 'assets/ss-advanced-live-bridge.js'
       - 'tests/ss-guided-lab-browser-e2e.mjs'
       - 'tests/ss-guided-contract-all-chapters.mjs'
       - 'package.json'
@@ -23,6 +41,9 @@ on:
 concurrency:
   group: guided-lab-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+permissions:
+  contents: read
+  pull-requests: read
 jobs:
   guided-labs:
     runs-on: ubuntu-latest
@@ -43,12 +64,63 @@ jobs:
         run: npm install --no-audit --no-fund --prefer-offline
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Choose focused versus full lab checks
+        id: scope
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner,repo}=context.repo;
+            if(context.eventName==='workflow_dispatch'){
+              core.setOutput('detailed','true');
+              return;
+            }
+            let paths=[];
+            try{
+              if(context.eventName==='pull_request'){
+                const files=await github.paginate(github.rest.pulls.listFiles,{
+                  owner,repo,pull_number:context.issue.number,per_page:100
+                });
+                paths=files.map(file=>file.filename);
+              }else{
+                const before=context.payload.before;
+                if(!before||/^0+$/.test(before)){
+                  core.setOutput('detailed','true');
+                  return;
+                }
+                const comparison=await github.rest.repos.compareCommitsWithBasehead({
+                  owner,repo,basehead:before+'...'+context.sha
+                });
+                paths=(comparison.data.files||[]).map(file=>file.filename);
+              }
+            }catch(error){
+              core.warning('Unable to calculate changed paths; running all detailed checks: '+error);
+              core.setOutput('detailed','true');
+              return;
+            }
+            const detailed=paths.some(file=>
+              /^chapter[234]\\.html$/.test(file)||
+              /^assets\\/ss-guided-lab-/.test(file)||
+              /^assets\\/ss-foundations-/.test(file)||
+              file==='tests/ss-guided-lab-browser-e2e.mjs'||
+              file==='package.json'||
+              file==='.github/workflows/guided-lab-qa.yml'
+            );
+            core.info('Detailed Chapter 2-4 tests: '+detailed+' ('+paths.length+' changed files)');
+            core.setOutput('detailed',String(detailed));
       - name: Test detailed labs and all-chapter contract
         shell: bash
+        env:
+          RUN_DETAILED: ${{ steps.scope.outputs.detailed }}
         run: |
           set +e
-          npm run qa:guided
-          detail_status=$?
+          detail_status=0
+          if [ "$RUN_DETAILED" = "true" ]; then
+            npm run qa:guided
+            detail_status=$?
+          else
+            echo "Skipping detailed Chapter 2-4 tests: unrelated source change."
+          fi
           SS_GUIDED_CONTRACT_CHAPTERS=1,5,6,7,8 npm run qa:guided:all
           contract_status=$?
           if [ "$detail_status" -ne 0 ] || [ "$contract_status" -ne 0 ]; then
