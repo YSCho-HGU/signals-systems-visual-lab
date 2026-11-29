@@ -45,6 +45,21 @@ function refresh(){
    button.appendChild(title);
   }
  });
+ const lang=window.ELSLanguage?.get?.()||'mixed';
+ const stageTitles=[
+  ['.ss8-stage-predict','Predict','예측','Think before changing parameters','변수를 바꾸기 전에 예상하기'],
+  ['.ss8-stage-change','Change','변경','Adjust one parameter','변수 하나 조절하기'],
+  ['.ss8-stage-observe','Observe','관찰','Compare signals and the z-plane','신호와 z-평면 비교하기'],
+  ['.ss8-stage-explain','Explain','설명','Derivation and graph interpretation','수식 유도와 그래프 해석']
+ ];
+ for(const [selector,en,ko,enHint,koHint] of stageTitles){
+  const target=document.querySelector(selector+' .ss8-stage-head > span:last-child');
+  if(target){
+   const heading=lang==='en'?en:lang==='ko'?ko:en+' / '+ko;
+   const hint=lang==='en'?enHint:lang==='ko'?koHint:enHint+' / '+koHint;
+   target.innerHTML=heading+' <small>'+hint+'</small>';
+  }
+ }
  const heading=$('title'),prompt=$('ss8-predict-question');
  if(prompt){
   const p=PREDICT[lab-1],mode=window.ELSLanguage?.get?.()||'mixed';
