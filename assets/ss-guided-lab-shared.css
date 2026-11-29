@@ -49,3 +49,42 @@
 .deriv-math{overflow-x:auto;overflow-wrap:normal;word-break:normal;-webkit-overflow-scrolling:touch}
 .reading-note{padding:9px 11px}#labControls,#derivationPanel{scroll-margin-top:76px}}
 @media(max-width:380px){.guide-settings{grid-template-columns:1fr}.guide-head h3{font-size:16px}}
+
+/* Palette-safe Guided Lab cards for white, warm and dark themes. */
+html.ss-foundations-standard :is(.guide-context,.deriv-step,.reading-note){
+ background:var(--els-surface-alt,var(--els-surface,#fff));
+ color:var(--els-ink,#173046);
+ border-color:var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard :is(.deriv-math,.guide-setting){
+ background:var(--els-surface-alt,#eef7f8);
+ color:var(--els-ink,#173046);
+ border-color:var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard :is(.guide-head h3,.reading-panel h3,.deriv-top,.deriv-step p,.reading-note strong,.reading-note p,.guide-check,.guide-context>strong){
+ color:var(--els-ink,#173046);
+}
+html.ss-foundations-standard .guide-context :is(.guide-back,.guide-jump),
+html.ss-foundations-standard :is(.guide-back,.guide-jump){color:var(--els-link,var(--els-primary,#0e8491))}
+html.ss-foundations-standard .guide-actions button{
+ background:var(--els-surface,#fff);
+ color:var(--els-ink,#173046);
+ border-color:var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard .guide-actions button.primary{
+ background:var(--els-primary,#0e8491);
+ color:var(--els-primary-text,#fff);
+ border-color:var(--els-primary,#0e8491);
+}
+html.ss-foundations-standard .guide-actions button:focus-visible,
+html.ss-foundations-standard :is(.guide-back,.guide-jump):focus-visible{
+ outline:3px solid var(--els-focus,#e7ac3f);
+ outline-offset:2px;
+}
+html.ss-foundations-standard .progress-badge{
+ background:var(--els-surface-alt,#e6f4f5);
+ color:var(--els-ink,#086c76);
+ border:1px solid var(--els-border,#dce6ec);
+}
+html.ss-foundations-standard .guide-track{background:var(--els-surface-alt,#dcebee)}
+html.ss-foundations-standard .guide-track>div{background:var(--els-primary,#0e8491)}
