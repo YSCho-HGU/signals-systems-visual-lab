@@ -52,3 +52,17 @@ GitHub workflow: `.github/workflows/guided-lab-qa.yml`. Failure screenshots and 
 ## Explicit non-goals
 
 No forced replacement of physical simulation code. No renumbering of chapters. No iframes. No automatic resetting of the active lesson when language/theme changes.
+
+## QA hardening (2026-11-29 follow-up)
+
+The linked GitHub API action for commit-associated workflow runs only exposes pull-request runs. This workflow is triggered by pushes and manual dispatch, so empty responses from that action or an empty combined status list **do not prove either success or failure**. The completed browser run log and screenshot artifacts must be checked before closing all QA issues.
+
+Changes applied:
+- Shared Guided Lab controller/CSS references in Chapters 2–4 use a fresh version token to avoid stale GitHub Pages asset caches.
+- Chapter 1–8 contract smoke test waits for rendered native input controls rather than checking the contract immediately after load; this avoids premature failures when progressive enhancement has not mounted its lesson yet.
+- All-chapter smoke QA requires an actual Change stage and an Observe or Explain stage rather than accepting any loosely matched stage.
+- Chapter 2–4 detailed QA now checks that changing a parameter refreshes the Guided Lab settings display, not only that the number of readout fields matches controls.
+- GitHub Actions executes **both** QA suites even when the detailed suite fails; artifacts from both are retained and the job fails if either suite fails.
+- QA job timeout raised to 35 minutes for sequential full-Chapter browser testing.
+
+Verification status: GitHub source changes were saved, but actual push-run status and browser screenshots remain **unverified**, because the available connector does not expose push workflow runs and direct network access was unsuccessful. Do not report all browser QA cases as passed without the emitted JSON reports.
