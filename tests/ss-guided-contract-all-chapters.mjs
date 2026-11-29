@@ -33,6 +33,34 @@ try{
      assert.ok(snapshot.controls>=1,'No detected experiment controls');
      assert.ok(snapshot.stages.change,'No visible Change stage');
      assert.ok(snapshot.stages.observe||snapshot.stages.explain,'No visible Observe or Explain stage');
+     if(snapshot.overflowing){
+      const evidence=await page.evaluate(()=>{
+       const width=innerWidth;
+       const selectors=['.ss-common-header','.ss-layout-root','.ss-layout-main','.ss-found-four-step','.ss-found-explain','.ss-found-predict','.ss-found-live-link','.ss-found-live-equation','.ss7-workspace','.ss7-stage-explain','.ss7-key-formula','.ss7-stage-pair','main','body'];
+       const probes=selectors.map(selector=>{
+        const el=document.querySelector(selector);
+        if(!el)return null;
+        const before=document.documentElement.scrollWidth,old=el.style.overflowX,priority=el.style.getPropertyPriority('overflow-x');
+        el.style.setProperty('overflow-x','clip','important');
+        const after=document.documentElement.scrollWidth;
+        if(old)el.style.setProperty('overflow-x',old,priority);else el.style.removeProperty('overflow-x');
+        const rect=el.getBoundingClientRect();
+        return {selector,left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),scroll:el.scrollWidth,client:el.clientWidth,delta:before-after};
+       }).filter(Boolean);
+       const culprits=[...document.body.querySelectorAll('*')].filter(el=>{
+        const r=el.getBoundingClientRect();if(!r.width||r.right<=width+4)return false;
+        let a=el.parentElement;
+        while(a&&a!==document.body){
+         const c=getComputedStyle(a),ar=a.getBoundingClientRect();
+         if(/auto|hidden|scroll|clip/.test(c.overflowX)&&ar.right<=width+4)return false;
+         a=a.parentElement;
+        }
+        return true;
+       }).slice(0,12).map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,cls:String(el.className?.baseVal||el.className||'').slice(0,90),right:Math.round(r.right),width:Math.round(r.width)}});
+       return {viewport:width,scrollWidth:document.documentElement.scrollWidth,probes,culprits};
+      });
+      console.error('OVERFLOW_DIAG '+name+' '+JSON.stringify(evidence));
+     }
      assert.equal(snapshot.overflowing,false,'Horizontal page overflow');
      assert.deepEqual(errors,[],'JavaScript runtime errors');
      results.push({name,pass:true,stages:snapshot.stages,controls:snapshot.controls,formulas:snapshot.formulas});
