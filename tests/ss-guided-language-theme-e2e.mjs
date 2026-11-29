@@ -52,7 +52,25 @@ try{
        assert.equal(data.ko,language==='en'?0:2,'Korean paragraph count, chapter 8 lab '+lab);
        assert.equal(data.lesson,lab,'Lab changed unexpectedly');
        assert.ok(data.background.length>40,'Predict background empty');
-       checks.push({chapter,language,lab,kind:'predict'});
+       const sections=await page.evaluate(()=>{
+        const selectors=['#intro','#reading','#step-content','#check-q','#check-a','#insight'];
+        return selectors.map(selector=>{
+         const root=document.querySelector(selector);
+         const en=root?.querySelectorAll('[data-ss-authored=en]').length||0;
+         const ko=root?.querySelectorAll('[data-ss-authored=ko]').length||0;
+         const english=[...(root?.querySelectorAll('[data-ss-authored=en]')||[])].map(x=>x.textContent).join(' ');
+         return {selector,en,ko,english,raw:root?.textContent?.slice(0,150)||''};
+        });
+       });
+       for(const section of sections){
+        assert.ok(section.raw.length>0,section.selector+' is empty for lab '+lab);
+        assert.ok(section.en>0||language==='ko',section.selector+' missing English authored copy');
+        assert.ok(section.ko>0||language==='en',section.selector+' missing Korean authored copy');
+        assert.equal(section.en>0,language!=='ko',section.selector+' English mode mismatch');
+        assert.equal(section.ko>0,language!=='en',section.selector+' Korean mode mismatch');
+        assert.ok(!/[가-힣]/.test(section.english),section.selector+' English copy contains Korean');
+       }
+       checks.push({chapter,language,lab,kind:'all-content'});
       }
       await page.evaluate(()=>window.SSChapter8.openExperiment(2));
      }
