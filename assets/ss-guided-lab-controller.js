@@ -13,7 +13,7 @@ function revealGuide(moduleId,state,guideFactory){
  const rawGuide=guideFactory(state),d=window.SSContentModel.model(rawGuide),total=d.steps.length;
  const activeModule=MODULES[lab.active],mode=window.SSContentModel.mode();
  const activeSettings=activeModule.controls.map(c=>{
-  const label=c.label.split(' / ')[mode==='ko'?1:0]||c.label.split(' / ')[0];
+  const parts=c.label.split(' / ');const label=mode==='mixed'?c.label:parts[mode==='ko'?1:0]||parts[0];
   const opt=c.type==='select'?(c.options.find(o=>String(o[0])===String(state[c.key]))||[state[c.key],state[c.key]])[1]:fmt(state[c.key])+(c.unit||'');
   return '<span class="guide-setting"><b>'+esc(label)+'</b><span>'+esc(String(opt))+'</span></span>';
  }).join('');
