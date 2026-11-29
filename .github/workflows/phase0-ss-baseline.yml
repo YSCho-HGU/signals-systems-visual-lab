@@ -24,9 +24,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Cache npm packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-ss-npm-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-ss-npm-
       - name: Install Chromium
         run: |
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --prefer-offline
           npx playwright install --with-deps chromium
       - name: Validate lab catalog and isolated progress fixtures
         run: node tests/phase0-ss-baseline.mjs
