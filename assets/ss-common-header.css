@@ -192,3 +192,24 @@ html .ss-i18n-mixed-paragraph{white-space:pre-line!important;line-height:1.65!im
 
 /* Data-model language views: English-first explanatory paragraphs remain legible. */
 html[data-els-language="mixed"] .ss-layout-main :is(p,.desc,.notice,.insight,.smallnote,.guide-check,.step p,.answer,.ss5-flow-label){white-space:pre-line}
+
+/* The chapter menu must not reserve its popup width while <details> is closed.
+ * On small screens anchor the open menu to the viewport, not the short chapter label.
+ */
+html .ss-common-header .ss-common-menu:not([open]) > .ss-common-links{
+ display:none!important;
+}
+@media(max-width:650px){
+ html .ss-common-header .ss-common-menu[open] > .ss-common-links{
+  position:fixed!important;
+  top:auto!important;
+  left:12px!important;right:12px!important;
+  width:calc(100vw - 24px)!important;
+  min-width:0!important;max-width:calc(100vw - 24px)!important;
+  max-height:55dvh!important;overflow-y:auto!important;overflow-x:hidden!important;
+ }
+ html .ss-common-header > .ss-common-menu{min-width:0!important}
+ html .ss-common-header .ss-common-menu > summary.ss-common-title{
+  min-width:0!important;max-width:100%!important;
+ }
+}
