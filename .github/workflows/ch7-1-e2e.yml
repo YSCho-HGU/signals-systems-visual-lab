@@ -2,15 +2,27 @@ name: Chapter 7.1 Browser Regression
 
 on:
   push:
+    branches: [main]
     paths:
-      - 'index.html'
+      - 'chapter7.html'
       - 'assets/ss-ch7-learning-standard.js'
       - 'assets/ss-ch7-learning-standard.css'
       - 'assets/ss-common-header.js'
       - 'tests/ch7-1-e2e.mjs'
       - '.github/workflows/ch7-1-e2e.yml'
   pull_request:
+    paths:
+      - 'chapter7.html'
+      - 'assets/ss-ch7-learning-standard.js'
+      - 'assets/ss-ch7-learning-standard.css'
+      - 'assets/ss-common-header.js'
+      - 'tests/ch7-1-e2e.mjs'
+      - '.github/workflows/ch7-1-e2e.yml'
   workflow_dispatch:
+
+concurrency:
+  group: ch7-1-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   chapter-7-1:
