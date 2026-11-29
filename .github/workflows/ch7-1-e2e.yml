@@ -33,8 +33,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Cache npm packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-ss-npm-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-ss-npm-
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --prefer-offline
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run Chapter 7.1 browser regression
@@ -46,3 +53,4 @@ jobs:
           name: chapter-7-1-screenshots
           path: qa-ch7/
           if-no-files-found: ignore
+          retention-days: 14
