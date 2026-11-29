@@ -156,3 +156,24 @@ html.ss-foundations-standard .ss-found-live-equation[data-ss-math-state="waiting
  html.ss-foundations-standard .ss-found-live-math{padding:10px}
  html.ss-foundations-standard .ss-found-live-equation{font-size:14px;padding:7px}
 }
+
+/* Mobile formula containment: Chapter 2–4 guided steps and Foundation live math.
+ * Keep long equations horizontally scrollable inside their own card, never on page.
+ * Do not alter graph calculations, desktop pairing, or mathematical text.
+ */
+@media(max-width:780px){
+ html.ss-foundations-standard .ss-found-four-step,
+ html.ss-foundations-standard :is(.ss-found-predict,.ss-found-23,.ss-found-controls,.ss-found-observe,.ss-found-explain,.ss-found-live-link,.ss-found-live-math,.ss-found-live-column,.derivation-panel,.reading-panel,.hero-callout,.body-col,.charts,.figure){
+   min-width:0;max-width:100%;box-sizing:border-box;
+ }
+ html.ss-foundations-standard .ss-found-four-step .ss-found-23,
+ html.ss-foundations-standard .ss-found-live-columns{grid-template-columns:minmax(0,1fr)!important}
+ html.ss-foundations-standard :is(.ss-found-katex,.ss-found-live-equation,.ss-found-step-stack .ss-found-math,.ss-found-live-math-row,.deriv-math,.formula,.hero-callout .formula){
+   display:block;min-width:0;max-width:100%;box-sizing:border-box;
+   overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+ }
+ html.ss-foundations-standard :is(.ss-found-katex,.ss-found-live-equation,.ss-found-step-stack .ss-found-math,.deriv-math,.formula) .katex-display{
+   max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden;
+ }
+ html.ss-foundations-standard .ss-found-four-step :is(p,h2,h3,strong,dt,dd){overflow-wrap:anywhere}
+}
