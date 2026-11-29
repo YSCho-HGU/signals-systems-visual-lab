@@ -1,6 +1,7 @@
 name: DFT FFT browser regression
 on:
   push:
+    branches: [main]
     paths:
       - 'dft-fft-lab.html'
       - 'tests/dft-fft-regression.mjs'
@@ -17,6 +18,9 @@ on:
       - 'package-lock.json'
       - '.github/workflows/dft-fft-regression.yml'
   workflow_dispatch:
+concurrency:
+  group: dft-fft-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   playwright-regression:
     runs-on: ubuntu-latest
